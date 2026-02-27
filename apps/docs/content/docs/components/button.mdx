@@ -1,0 +1,254 @@
+---
+title: Button
+description: A pressable button component with multiple variants and sizes.
+---
+
+## Installation
+
+```bash
+npx @citadel/cli add button
+```
+
+### Dependencies
+
+The Button component requires the following npm packages:
+
+- `class-variance-authority` — variant management
+- `clsx` — class merging
+- `tailwind-merge` — Tailwind deduplication
+
+It also depends on the [Text](/docs/components/text) component internally for
+rendering the `label` prop.
+
+---
+
+## Usage
+
+### Basic
+
+```tsx
+import { Button } from "~/components/ui/button";
+import { Text } from "~/components/ui/text";
+
+<Button label="Press me" />
+```
+
+### With children
+
+Pass custom content instead of a string label:
+
+```tsx
+<Button variant="outline">
+  <Text>Custom content</Text>
+</Button>
+```
+
+### Disabled
+
+```tsx
+<Button label="Disabled" disabled />
+```
+
+The button reduces opacity to 50% when disabled.
+
+---
+
+## Variants
+
+### `variant`
+
+Controls the visual style of the button.
+
+```tsx
+<Button variant="default" label="Default" />
+<Button variant="destructive" label="Destructive" />
+<Button variant="outline" label="Outline" />
+<Button variant="secondary" label="Secondary" />
+<Button variant="ghost" label="Ghost" />
+<Button variant="link" label="Link" />
+```
+
+| Value | Description |
+|-------|-------------|
+| `default` | Primary background color with primary foreground text |
+| `destructive` | Destructive/danger background with matching foreground |
+| `outline` | Transparent background with border |
+| `secondary` | Secondary background color |
+| `ghost` | No background or border |
+| `link` | Text-only with underline styling |
+
+### `size`
+
+Controls the height and padding of the button.
+
+```tsx
+<Button size="sm" label="Small" />
+<Button size="default" label="Default" />
+<Button size="lg" label="Large" />
+<Button size="icon" label="+" />
+```
+
+| Value | Height | Description |
+|-------|--------|-------------|
+| `sm` | `h-9` | Compact button |
+| `default` | `h-12` | Standard button |
+| `lg` | `h-14` | Larger button |
+| `icon` | `h-12 w-12` | Square icon button |
+
+---
+
+## Props
+
+The Button extends React Native's `PressableProps` (minus `style`) and adds:
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `variant` | `"default" \| "destructive" \| "outline" \| "secondary" \| "ghost" \| "link"` | `"default"` | Visual style variant |
+| `size` | `"default" \| "sm" \| "lg" \| "icon"` | `"default"` | Size variant |
+| `label` | `string` | — | Button text (ignored if children are provided) |
+| `children` | `ReactNode` | — | Custom content (takes precedence over `label`) |
+| `style` | `ViewStyle` | — | Optional style override |
+| `textStyle` | `TextStyle` | — | Optional text style override |
+| `className` | `string` | — | NativeWind class names for the container |
+| `disabled` | `boolean` | `false` | Disable the button (applies 50% opacity) |
+
+All other `PressableProps` are forwarded to the underlying `Pressable`.
+
+---
+
+## Customization
+
+Since the component lives in your project, you can modify it freely:
+
+### Add a loading state
+
+```tsx
+// In your components/ui/button.tsx
+import { ActivityIndicator } from "react-native";
+
+// Add to ButtonProps interface:
+loading?: boolean;
+
+// In the render:
+{loading ? (
+  <ActivityIndicator color="white" />
+) : (
+  children ?? (label ? <Text ...>...</Text> : null)
+)}
+```
+
+### Change the border radius
+
+Edit the base classes in `buttonVariants`:
+
+```tsx
+const buttonVariants = cva(
+  "flex-row items-center justify-center rounded-full", // rounded-md → rounded-full
+  { ... }
+);
+```
+
+---
+
+## Source
+
+```tsx title="components/ui/button.tsx"
+import React from "react";
+import {
+  Pressable,
+  type PressableProps,
+  type ViewStyle,
+  type TextStyle,
+} from "react-native";
+import { cva, type VariantProps } from "class-variance-authority";
+import { cn } from "~/lib/utils";
+import { Text } from "~/components/ui/text";
+
+const buttonVariants = cva(
+  "flex-row items-center justify-center rounded-md",
+  {
+    variants: {
+      variant: {
+        default: "bg-primary",
+        destructive: "bg-destructive",
+        outline: "border border-input bg-background",
+        secondary: "bg-secondary",
+        ghost: "",
+        link: "",
+      },
+      size: {
+        default: "h-12 px-5 py-3",
+        sm: "h-9 px-3",
+        lg: "h-14 px-8",
+        icon: "h-12 w-12",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+      size: "default",
+    },
+  }
+);
+
+const buttonTextVariants = cva("text-base font-medium text-center", {
+  variants: {
+    variant: {
+      default: "text-primary-foreground",
+      destructive: "text-destructive-foreground",
+      outline: "text-foreground",
+      secondary: "text-secondary-foreground",
+      ghost: "text-foreground",
+      link: "text-primary underline",
+    },
+    size: {
+      default: "text-base",
+      sm: "text-sm",
+      lg: "text-lg",
+      icon: "text-base",
+    },
+  },
+  defaultVariants: {
+    variant: "default",
+    size: "default",
+  },
+});
+
+export interface ButtonProps
+  extends Omit<PressableProps, "style">,
+    VariantProps<typeof buttonVariants> {
+  style?: ViewStyle;
+  textStyle?: TextStyle;
+  label?: string;
+  children?: React.ReactNode;
+}
+
+const Button = React.forwardRef<
+  React.ComponentRef<typeof Pressable>,
+  ButtonProps
+>(({ className, variant, size, label, children, disabled, ...props }, ref) => {
+  return (
+    <Pressable
+      ref={ref}
+      className={cn(
+        buttonVariants({ variant, size }),
+        disabled && "opacity-50",
+        className
+      )}
+      disabled={disabled}
+      role="button"
+      {...props}
+    >
+      {children ??
+        (label ? (
+          <Text className={cn(buttonTextVariants({ variant, size }))}>
+            {label}
+          </Text>
+        ) : null)}
+    </Pressable>
+  );
+});
+
+Button.displayName = "Button";
+
+export { Button, buttonVariants, buttonTextVariants };
+```

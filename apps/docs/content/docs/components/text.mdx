@@ -1,0 +1,153 @@
+---
+title: Text
+description: Styled text component that integrates with NativeWind.
+---
+
+## Installation
+
+```bash
+npx @citadel/cli add text
+```
+
+### Dependencies
+
+- `clsx` — class merging
+- `tailwind-merge` — Tailwind deduplication
+
+The Text component has no other component dependencies.
+
+---
+
+## Usage
+
+### Basic
+
+```tsx
+import { Text } from "~/components/ui/text";
+
+<Text>Hello, world!</Text>
+```
+
+### With custom classes
+
+```tsx
+<Text className="text-lg font-bold text-primary">Styled text</Text>
+```
+
+### Headings
+
+Use Tailwind classes for heading styles:
+
+```tsx
+<Text className="text-3xl font-bold">Heading 1</Text>
+<Text className="text-2xl font-semibold">Heading 2</Text>
+<Text className="text-xl font-medium">Heading 3</Text>
+```
+
+### Muted text
+
+```tsx
+<Text className="text-sm text-muted-foreground">
+  This is secondary text
+</Text>
+```
+
+---
+
+## Props
+
+The Text component extends React Native's `TextProps` and adds:
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `className` | `string` | — | NativeWind class names |
+| `children` | `ReactNode` | — | Text content |
+
+All other `TextProps` are forwarded to the underlying React Native `Text`.
+
+### Default styles
+
+The component applies these base classes:
+
+```
+text-base text-foreground
+```
+
+- `text-base` — 16px font size
+- `text-foreground` — uses the `--foreground` CSS custom property for color
+
+---
+
+## Customization
+
+### Add semantic variants
+
+You can extend the Text component with CVA variants for different text roles:
+
+```tsx
+import { cva, type VariantProps } from "class-variance-authority";
+
+const textVariants = cva("text-base text-foreground", {
+  variants: {
+    variant: {
+      default: "",
+      h1: "text-4xl font-extrabold tracking-tight",
+      h2: "text-3xl font-bold tracking-tight",
+      h3: "text-2xl font-semibold",
+      h4: "text-xl font-semibold",
+      p: "leading-7",
+      lead: "text-xl text-muted-foreground",
+      muted: "text-sm text-muted-foreground",
+    },
+  },
+  defaultVariants: {
+    variant: "default",
+  },
+});
+```
+
+### Change the base font
+
+Edit the base classes applied to the `RNText`:
+
+```tsx
+<RNText
+  ref={ref}
+  className={cn("text-base text-foreground font-sans", className)}
+  {...props}
+/>
+```
+
+---
+
+## Source
+
+```tsx title="components/ui/text.tsx"
+import React from "react";
+import {
+  Text as RNText,
+  type TextProps as RNTextProps,
+} from "react-native";
+import { cn } from "~/lib/utils";
+
+export interface TextProps extends RNTextProps {
+  className?: string;
+}
+
+const Text = React.forwardRef<
+  React.ComponentRef<typeof RNText>,
+  TextProps
+>(({ className, ...props }, ref) => {
+  return (
+    <RNText
+      ref={ref}
+      className={cn("text-base text-foreground", className)}
+      {...props}
+    />
+  );
+});
+
+Text.displayName = "Text";
+
+export { Text };
+```
