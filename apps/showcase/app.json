@@ -1,0 +1,27 @@
+{
+  "expo": {
+    "name": "Citadel Showcase",
+    "slug": "citadel-showcase",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "citadel-showcase",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "bundleIdentifier": "com.citadel.showcase",
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.citadel.showcase"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": ["expo-router"]
+  }
+}
