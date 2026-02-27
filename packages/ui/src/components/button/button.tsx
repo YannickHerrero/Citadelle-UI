@@ -10,31 +10,28 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../lib/utils";
 import { Text } from "../text";
 
-const buttonVariants = cva(
-  "flex-row items-center justify-center rounded-md",
-  {
-    variants: {
-      variant: {
-        default: "bg-primary",
-        destructive: "bg-destructive",
-        outline: "border border-input bg-background",
-        secondary: "bg-secondary",
-        ghost: "",
-        link: "",
-      },
-      size: {
-        default: "h-12 px-5 py-3",
-        sm: "h-9 px-3",
-        lg: "h-14 px-8",
-        icon: "h-12 w-12",
-      },
+const buttonVariants = cva("flex-row items-center justify-center rounded-md", {
+  variants: {
+    variant: {
+      default: "bg-primary",
+      destructive: "bg-destructive",
+      outline: "border border-input bg-background",
+      secondary: "bg-secondary",
+      ghost: "",
+      link: "",
     },
-    defaultVariants: {
-      variant: "default",
-      size: "default",
+    size: {
+      default: "h-12 px-5 py-3",
+      sm: "h-9 px-3",
+      lg: "h-14 px-8",
+      icon: "h-12 w-12",
     },
-  }
-);
+  },
+  defaultVariants: {
+    variant: "default",
+    size: "default",
+  },
+});
 
 const buttonTextVariants = cva("text-base font-medium text-center", {
   variants: {
@@ -60,8 +57,7 @@ const buttonTextVariants = cva("text-base font-medium text-center", {
 });
 
 export interface ButtonProps
-  extends Omit<PressableProps, "style">,
-    VariantProps<typeof buttonVariants> {
+  extends Omit<PressableProps, "style">, VariantProps<typeof buttonVariants> {
   /** Optional custom style override */
   style?: ViewStyle;
   /** Optional custom text style override */
@@ -99,11 +95,7 @@ const Button = React.forwardRef<React.ComponentRef<typeof Pressable>, ButtonProp
       >
         {children ??
           (label ? (
-            <Text
-              className={cn(buttonTextVariants({ variant, size }))}
-            >
-              {label}
-            </Text>
+            <Text className={cn(buttonTextVariants({ variant, size }))}>{label}</Text>
           ) : null)}
       </Pressable>
     );

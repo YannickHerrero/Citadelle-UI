@@ -2,7 +2,14 @@ import React from "react";
 import type { Meta, StoryObj } from "@storybook/react-native";
 import { View } from "react-native";
 
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "./card";
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+  CardFooter,
+} from "./card";
 import { Text } from "../text";
 import { Button } from "../button";
 

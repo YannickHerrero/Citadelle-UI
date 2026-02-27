@@ -32,8 +32,8 @@ npx @citadel/cli init
 
 **Options:**
 
-| Flag | Description |
-|------|-------------|
+| Flag           | Description                              |
+| -------------- | ---------------------------------------- |
 | `--cwd <path>` | Set the working directory (default: `.`) |
 
 #### `add <components...>`
@@ -46,10 +46,10 @@ npx @citadel/cli add button card text
 
 **Options:**
 
-| Flag | Description |
-|------|-------------|
-| `--cwd <path>` | Set the working directory (default: `.`) |
-| `--overwrite` | Overwrite existing files without prompting |
+| Flag           | Description                                |
+| -------------- | ------------------------------------------ |
+| `--cwd <path>` | Set the working directory (default: `.`)   |
+| `--overwrite`  | Overwrite existing files without prompting |
 
 **What happens when you run `add`:**
 
@@ -91,11 +91,11 @@ documentation page for the specific dependencies.
 
 Common dependencies across components:
 
-| Package | Used by |
-|---------|---------|
-| `class-variance-authority` | Button, Text (variant management) |
-| `clsx` | All components (class merging) |
-| `tailwind-merge` | All components (Tailwind deduplication) |
+| Package                    | Used by                                 |
+| -------------------------- | --------------------------------------- |
+| `class-variance-authority` | Button, Text (variant management)       |
+| `clsx`                     | All components (class merging)          |
+| `tailwind-merge`           | All components (Tailwind deduplication) |
 
 ```bash
 npm install class-variance-authority clsx tailwind-merge
@@ -140,10 +140,7 @@ import type { Config } from "tailwindcss";
 import citadelPreset from "@citadel/ui/tailwind.preset";
 
 const config: Config = {
-  content: [
-    "./app/**/*.{ts,tsx}",
-    "./components/**/*.{ts,tsx}",
-  ],
+  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   presets: [require("nativewind/preset"), citadelPreset],
   theme: {
     extend: {},

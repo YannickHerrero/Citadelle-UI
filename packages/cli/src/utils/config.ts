@@ -11,9 +11,7 @@ export async function loadConfig(cwd: string): Promise<Config> {
   const configPath = path.join(cwd, CONFIG_FILE);
 
   if (!(await fs.pathExists(configPath))) {
-    throw new Error(
-      `No ${CONFIG_FILE} found in ${cwd}. Run "citadel init" first.`
-    );
+    throw new Error(`No ${CONFIG_FILE} found in ${cwd}. Run "citadel init" first.`);
   }
 
   const raw = await fs.readJson(configPath);

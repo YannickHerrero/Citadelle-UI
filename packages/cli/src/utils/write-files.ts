@@ -38,11 +38,7 @@ export async function writeFiles(
   return created;
 }
 
-function getTargetDir(
-  fileType: string,
-  config: Config,
-  cwd: string
-): string {
+function getTargetDir(fileType: string, config: Config, cwd: string): string {
   switch (fileType) {
     case "registry:ui":
       return resolveAlias(config.aliases.ui, cwd);

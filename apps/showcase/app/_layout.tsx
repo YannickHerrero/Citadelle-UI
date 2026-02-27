@@ -15,10 +15,7 @@ export default function RootLayout() {
         }}
       >
         <Stack.Screen name="index" options={{ title: "Citadel UI" }} />
-        <Stack.Screen
-          name="storybook"
-          options={{ headerShown: false }}
-        />
+        <Stack.Screen name="storybook" options={{ headerShown: false }} />
       </Stack>
     </>
   );

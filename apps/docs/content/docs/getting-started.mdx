@@ -41,10 +41,7 @@ Create a `tailwind.config.ts` at the project root:
 import type { Config } from "tailwindcss";
 
 const config: Config = {
-  content: [
-    "./app/**/*.{ts,tsx}",
-    "./components/**/*.{ts,tsx}",
-  ],
+  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   presets: [require("nativewind/preset")],
   theme: {
     extend: {},
@@ -91,12 +88,12 @@ npx @citadel/cli init
 
 This will prompt you for:
 
-| Option | Default | Description |
-|--------|---------|-------------|
-| **Components path** | `./components/ui` | Where component files are written |
-| **Utils path** | `./lib/utils` | Where the `cn()` utility is placed |
-| **Tailwind CSS path** | `./global.css` | Your global CSS file |
-| **Import alias** | `~/` | The path alias used in component imports |
+| Option                | Default           | Description                              |
+| --------------------- | ----------------- | ---------------------------------------- |
+| **Components path**   | `./components/ui` | Where component files are written        |
+| **Utils path**        | `./lib/utils`     | Where the `cn()` utility is placed       |
+| **Tailwind CSS path** | `./global.css`    | Your global CSS file                     |
+| **Import alias**      | `~/`              | The path alias used in component imports |
 
 The resulting `citadel.json` looks like this:
 

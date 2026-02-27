@@ -30,7 +30,7 @@ rendering the `label` prop.
 import { Button } from "~/components/ui/button";
 import { Text } from "~/components/ui/text";
 
-<Button label="Press me" />
+<Button label="Press me" />;
 ```
 
 ### With children
@@ -68,14 +68,14 @@ Controls the visual style of the button.
 <Button variant="link" label="Link" />
 ```
 
-| Value | Description |
-|-------|-------------|
-| `default` | Primary background color with primary foreground text |
+| Value         | Description                                            |
+| ------------- | ------------------------------------------------------ |
+| `default`     | Primary background color with primary foreground text  |
 | `destructive` | Destructive/danger background with matching foreground |
-| `outline` | Transparent background with border |
-| `secondary` | Secondary background color |
-| `ghost` | No background or border |
-| `link` | Text-only with underline styling |
+| `outline`     | Transparent background with border                     |
+| `secondary`   | Secondary background color                             |
+| `ghost`       | No background or border                                |
+| `link`        | Text-only with underline styling                       |
 
 ### `size`
 
@@ -88,12 +88,12 @@ Controls the height and padding of the button.
 <Button size="icon" label="+" />
 ```
 
-| Value | Height | Description |
-|-------|--------|-------------|
-| `sm` | `h-9` | Compact button |
-| `default` | `h-12` | Standard button |
-| `lg` | `h-14` | Larger button |
-| `icon` | `h-12 w-12` | Square icon button |
+| Value     | Height      | Description        |
+| --------- | ----------- | ------------------ |
+| `sm`      | `h-9`       | Compact button     |
+| `default` | `h-12`      | Standard button    |
+| `lg`      | `h-14`      | Larger button      |
+| `icon`    | `h-12 w-12` | Square icon button |
 
 ---
 
@@ -101,16 +101,16 @@ Controls the height and padding of the button.
 
 The Button extends React Native's `PressableProps` (minus `style`) and adds:
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `variant` | `"default" \| "destructive" \| "outline" \| "secondary" \| "ghost" \| "link"` | `"default"` | Visual style variant |
-| `size` | `"default" \| "sm" \| "lg" \| "icon"` | `"default"` | Size variant |
-| `label` | `string` | — | Button text (ignored if children are provided) |
-| `children` | `ReactNode` | — | Custom content (takes precedence over `label`) |
-| `style` | `ViewStyle` | — | Optional style override |
-| `textStyle` | `TextStyle` | — | Optional text style override |
-| `className` | `string` | — | NativeWind class names for the container |
-| `disabled` | `boolean` | `false` | Disable the button (applies 50% opacity) |
+| Prop        | Type                                                                          | Default     | Description                                    |
+| ----------- | ----------------------------------------------------------------------------- | ----------- | ---------------------------------------------- |
+| `variant`   | `"default" \| "destructive" \| "outline" \| "secondary" \| "ghost" \| "link"` | `"default"` | Visual style variant                           |
+| `size`      | `"default" \| "sm" \| "lg" \| "icon"`                                         | `"default"` | Size variant                                   |
+| `label`     | `string`                                                                      | —           | Button text (ignored if children are provided) |
+| `children`  | `ReactNode`                                                                   | —           | Custom content (takes precedence over `label`) |
+| `style`     | `ViewStyle`                                                                   | —           | Optional style override                        |
+| `textStyle` | `TextStyle`                                                                   | —           | Optional text style override                   |
+| `className` | `string`                                                                      | —           | NativeWind class names for the container       |
+| `disabled`  | `boolean`                                                                     | `false`     | Disable the button (applies 50% opacity)       |
 
 All other `PressableProps` are forwarded to the underlying `Pressable`.
 
@@ -164,31 +164,28 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "~/lib/utils";
 import { Text } from "~/components/ui/text";
 
-const buttonVariants = cva(
-  "flex-row items-center justify-center rounded-md",
-  {
-    variants: {
-      variant: {
-        default: "bg-primary",
-        destructive: "bg-destructive",
-        outline: "border border-input bg-background",
-        secondary: "bg-secondary",
-        ghost: "",
-        link: "",
-      },
-      size: {
-        default: "h-12 px-5 py-3",
-        sm: "h-9 px-3",
-        lg: "h-14 px-8",
-        icon: "h-12 w-12",
-      },
+const buttonVariants = cva("flex-row items-center justify-center rounded-md", {
+  variants: {
+    variant: {
+      default: "bg-primary",
+      destructive: "bg-destructive",
+      outline: "border border-input bg-background",
+      secondary: "bg-secondary",
+      ghost: "",
+      link: "",
     },
-    defaultVariants: {
-      variant: "default",
-      size: "default",
+    size: {
+      default: "h-12 px-5 py-3",
+      sm: "h-9 px-3",
+      lg: "h-14 px-8",
+      icon: "h-12 w-12",
     },
-  }
-);
+  },
+  defaultVariants: {
+    variant: "default",
+    size: "default",
+  },
+});
 
 const buttonTextVariants = cva("text-base font-medium text-center", {
   variants: {
@@ -214,39 +211,35 @@ const buttonTextVariants = cva("text-base font-medium text-center", {
 });
 
 export interface ButtonProps
-  extends Omit<PressableProps, "style">,
-    VariantProps<typeof buttonVariants> {
+  extends Omit<PressableProps, "style">, VariantProps<typeof buttonVariants> {
   style?: ViewStyle;
   textStyle?: TextStyle;
   label?: string;
   children?: React.ReactNode;
 }
 
-const Button = React.forwardRef<
-  React.ComponentRef<typeof Pressable>,
-  ButtonProps
->(({ className, variant, size, label, children, disabled, ...props }, ref) => {
-  return (
-    <Pressable
-      ref={ref}
-      className={cn(
-        buttonVariants({ variant, size }),
-        disabled && "opacity-50",
-        className
-      )}
-      disabled={disabled}
-      role="button"
-      {...props}
-    >
-      {children ??
-        (label ? (
-          <Text className={cn(buttonTextVariants({ variant, size }))}>
-            {label}
-          </Text>
-        ) : null)}
-    </Pressable>
-  );
-});
+const Button = React.forwardRef<React.ComponentRef<typeof Pressable>, ButtonProps>(
+  ({ className, variant, size, label, children, disabled, ...props }, ref) => {
+    return (
+      <Pressable
+        ref={ref}
+        className={cn(
+          buttonVariants({ variant, size }),
+          disabled && "opacity-50",
+          className
+        )}
+        disabled={disabled}
+        role="button"
+        {...props}
+      >
+        {children ??
+          (label ? (
+            <Text className={cn(buttonTextVariants({ variant, size }))}>{label}</Text>
+          ) : null)}
+      </Pressable>
+    );
+  }
+);
 
 Button.displayName = "Button";
 

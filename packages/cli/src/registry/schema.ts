@@ -15,9 +15,7 @@ export const configSchema = z.object({
     hooks: z.string().default("~/hooks"),
   }),
   /** Base URL of the component registry */
-  registryUrl: z
-    .string()
-    .default("https://citadel-ui.dev/r"),
+  registryUrl: z.string().default("https://citadel-ui.dev/r"),
 });
 
 export type Config = z.infer<typeof configSchema>;

@@ -37,9 +37,7 @@ export default function CardDemo() {
             <Card>
               <CardHeader>
                 <CardTitle>Notifications</CardTitle>
-                <CardDescription>
-                  You have 3 unread messages.
-                </CardDescription>
+                <CardDescription>You have 3 unread messages.</CardDescription>
               </CardHeader>
               <CardContent>
                 <Text>Check your inbox for the latest updates.</Text>

@@ -26,9 +26,7 @@ const registry: RegistryEntry[] = [
   {
     name: "utils",
     description: "Core utility functions (cn helper for class merging)",
-    files: [
-      { path: "src/lib/utils.ts", type: "registry:lib" },
-    ],
+    files: [{ path: "src/lib/utils.ts", type: "registry:lib" }],
     dependencies: ["clsx", "tailwind-merge"],
     devDependencies: [],
     registryDependencies: [],
@@ -38,9 +36,7 @@ const registry: RegistryEntry[] = [
   {
     name: "text",
     description: "Styled Text component with NativeWind className support",
-    files: [
-      { path: "src/components/text/text.tsx", type: "registry:ui" },
-    ],
+    files: [{ path: "src/components/text/text.tsx", type: "registry:ui" }],
     dependencies: [],
     devDependencies: [],
     registryDependencies: ["utils"],
@@ -48,9 +44,7 @@ const registry: RegistryEntry[] = [
   {
     name: "button",
     description: "Pressable button with multiple variants and sizes",
-    files: [
-      { path: "src/components/button/button.tsx", type: "registry:ui" },
-    ],
+    files: [{ path: "src/components/button/button.tsx", type: "registry:ui" }],
     dependencies: ["class-variance-authority"],
     devDependencies: [],
     registryDependencies: ["utils", "text"],
@@ -58,9 +52,7 @@ const registry: RegistryEntry[] = [
   {
     name: "card",
     description: "Container component for grouping related content",
-    files: [
-      { path: "src/components/card/card.tsx", type: "registry:ui" },
-    ],
+    files: [{ path: "src/components/card/card.tsx", type: "registry:ui" }],
     dependencies: [],
     devDependencies: [],
     registryDependencies: ["utils", "text"],

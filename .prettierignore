@@ -1,0 +1,10 @@
+node_modules
+dist
+.next
+.expo
+.turbo
+.source
+coverage
+pnpm-lock.yaml
+*.tsbuildinfo
+packages/ui/registry

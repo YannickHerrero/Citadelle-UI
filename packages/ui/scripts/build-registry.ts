@@ -34,22 +34,20 @@ async function main() {
 
   for (const entry of registry) {
     // Read source files and embed content
-    const files = entry.files.map(
-      (file: { path: string; type: string }) => {
-        const filePath = path.join(packageRoot, file.path);
-        const content = fs.readFileSync(filePath, "utf-8");
+    const files = entry.files.map((file: { path: string; type: string }) => {
+      const filePath = path.join(packageRoot, file.path);
+      const content = fs.readFileSync(filePath, "utf-8");
 
-        // Rewrite internal imports (../../lib/utils → ~/lib/utils)
-        const rewritten = rewriteImports(content);
+      // Rewrite internal imports (../../lib/utils → ~/lib/utils)
+      const rewritten = rewriteImports(content);
 
-        return {
-          path: file.path,
-          content: rewritten,
-          type: file.type,
-          target: path.basename(file.path),
-        };
-      }
-    );
+      return {
+        path: file.path,
+        content: rewritten,
+        type: file.type,
+        target: path.basename(file.path),
+      };
+    });
 
     const registryItem = {
       name: entry.name,
@@ -84,10 +82,7 @@ async function main() {
     name: "Citadel UI",
     items: indexItems,
   };
-  fs.writeFileSync(
-    path.join(outputDir, "index.json"),
-    JSON.stringify(index, null, 2)
-  );
+  fs.writeFileSync(path.join(outputDir, "index.json"), JSON.stringify(index, null, 2));
 
   console.log(`  + index.json`);
   console.log();
@@ -99,17 +94,13 @@ async function main() {
  * so copied files work in the consumer's project.
  */
 function rewriteImports(content: string): string {
-  return content
-    // ../../lib/utils → ~/lib/utils
-    .replace(
-      /from\s+["']\.\.\/\.\.\/lib\/(\w+)["']/g,
-      'from "~/lib/$1"'
-    )
-    // ../text or ../text/index → ~/components/ui/text
-    .replace(
-      /from\s+["']\.\.\/(\w+)(?:\/index)?["']/g,
-      'from "~/components/ui/$1"'
-    );
+  return (
+    content
+      // ../../lib/utils → ~/lib/utils
+      .replace(/from\s+["']\.\.\/\.\.\/lib\/(\w+)["']/g, 'from "~/lib/$1"')
+      // ../text or ../text/index → ~/components/ui/text
+      .replace(/from\s+["']\.\.\/(\w+)(?:\/index)?["']/g, 'from "~/components/ui/$1"')
+  );
 }
 
 main().catch((err) => {

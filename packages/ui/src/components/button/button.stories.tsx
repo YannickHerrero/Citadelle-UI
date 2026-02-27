@@ -12,14 +12,7 @@ const meta = {
   },
   argTypes: {
     variant: {
-      options: [
-        "default",
-        "secondary",
-        "destructive",
-        "outline",
-        "ghost",
-        "link",
-      ],
+      options: ["default", "secondary", "destructive", "outline", "ghost", "link"],
       control: { type: "select" },
     },
     size: {

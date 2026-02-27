@@ -11,9 +11,7 @@ export async function fetchRegistryItem(
 ): Promise<RegistryItem> {
   if (cache.has(name)) return cache.get(name)!;
 
-  const url = name.startsWith("http")
-    ? name
-    : `${registryUrl}/${name}.json`;
+  const url = name.startsWith("http") ? name : `${registryUrl}/${name}.json`;
 
   const response = await fetch(url);
 
@@ -48,11 +46,7 @@ export async function resolveTree(
 
     // Resolve registry dependencies first (depth-first)
     if (item.registryDependencies.length > 0) {
-      const deps = await resolveTree(
-        item.registryDependencies,
-        registryUrl,
-        visited
-      );
+      const deps = await resolveTree(item.registryDependencies, registryUrl, visited);
       items.push(...deps);
     }
 

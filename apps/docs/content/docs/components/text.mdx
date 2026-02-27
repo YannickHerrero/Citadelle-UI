@@ -25,7 +25,7 @@ The Text component has no other component dependencies.
 ```tsx
 import { Text } from "~/components/ui/text";
 
-<Text>Hello, world!</Text>
+<Text>Hello, world!</Text>;
 ```
 
 ### With custom classes
@@ -47,9 +47,7 @@ Use Tailwind classes for heading styles:
 ### Muted text
 
 ```tsx
-<Text className="text-sm text-muted-foreground">
-  This is secondary text
-</Text>
+<Text className="text-sm text-muted-foreground">This is secondary text</Text>
 ```
 
 ---
@@ -58,10 +56,10 @@ Use Tailwind classes for heading styles:
 
 The Text component extends React Native's `TextProps` and adds:
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `className` | `string` | — | NativeWind class names |
-| `children` | `ReactNode` | — | Text content |
+| Prop        | Type        | Default | Description            |
+| ----------- | ----------- | ------- | ---------------------- |
+| `className` | `string`    | —       | NativeWind class names |
+| `children`  | `ReactNode` | —       | Text content           |
 
 All other `TextProps` are forwarded to the underlying React Native `Text`.
 
@@ -124,28 +122,24 @@ Edit the base classes applied to the `RNText`:
 
 ```tsx title="components/ui/text.tsx"
 import React from "react";
-import {
-  Text as RNText,
-  type TextProps as RNTextProps,
-} from "react-native";
+import { Text as RNText, type TextProps as RNTextProps } from "react-native";
 import { cn } from "~/lib/utils";
 
 export interface TextProps extends RNTextProps {
   className?: string;
 }
 
-const Text = React.forwardRef<
-  React.ComponentRef<typeof RNText>,
-  TextProps
->(({ className, ...props }, ref) => {
-  return (
-    <RNText
-      ref={ref}
-      className={cn("text-base text-foreground", className)}
-      {...props}
-    />
-  );
-});
+const Text = React.forwardRef<React.ComponentRef<typeof RNText>, TextProps>(
+  ({ className, ...props }, ref) => {
+    return (
+      <RNText
+        ref={ref}
+        className={cn("text-base text-foreground", className)}
+        {...props}
+      />
+    );
+  }
+);
 
 Text.displayName = "Text";
 

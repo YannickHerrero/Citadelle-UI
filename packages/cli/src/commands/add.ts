@@ -21,20 +21,14 @@ export const add = new Command()
     let config;
     try {
       config = await loadConfig(cwd);
-    } catch (error) {
-      console.error(
-        kleur.red(
-          'No citadel.json found. Run "citadel init" first.'
-        )
-      );
+    } catch (_error) {
+      console.error(kleur.red('No citadel.json found. Run "citadel init" first.'));
       process.exit(1);
     }
 
     if (!components.length) {
       console.error(
-        kleur.red(
-          "No components specified. Usage: citadel add <component...>"
-        )
+        kleur.red("No components specified. Usage: citadel add <component...>")
       );
       console.log();
       console.log("Examples:");
@@ -50,11 +44,7 @@ export const add = new Command()
       items = await resolveTree(components, config.registryUrl);
     } catch (error) {
       resolveSpinner.fail("Failed to resolve components");
-      console.error(
-        kleur.red(
-          error instanceof Error ? error.message : String(error)
-        )
-      );
+      console.error(kleur.red(error instanceof Error ? error.message : String(error)));
       process.exit(1);
     }
     resolveSpinner.succeed(
@@ -103,17 +93,13 @@ export const add = new Command()
             devDeps.length > 0 ? `, ${devDeps.length} devDep(s)` : ""
           }`
         );
-      } catch (error) {
-        depSpinner.warn(
-          "Could not auto-install dependencies. Install manually:"
-        );
+      } catch (_error) {
+        depSpinner.warn("Could not auto-install dependencies. Install manually:");
         if (allDeps.length > 0) {
           console.log(`  ${kleur.cyan(`pnpm add ${allDeps.join(" ")}`)}`);
         }
         if (allDevDeps.length > 0) {
-          console.log(
-            `  ${kleur.cyan(`pnpm add -D ${allDevDeps.join(" ")}`)}`
-          );
+          console.log(`  ${kleur.cyan(`pnpm add -D ${allDevDeps.join(" ")}`)}`);
         }
       }
     }
