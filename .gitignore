@@ -5,6 +5,7 @@ node_modules/
 dist/
 .next/
 .expo/
+.source/
 *.tsbuildinfo
 
 # Turbo
