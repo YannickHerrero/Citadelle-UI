@@ -1,8 +1,54 @@
 ---
 title: Introduction
-description: A component library for React Native and Expo.
+description: A copy-paste component library for React Native and Expo.
 ---
 
 ## What is Citadel UI?
 
-Citadel UI is a copy-paste component library for React Native and Expo.
+Citadel UI is a **copy-paste component library** for React Native and Expo,
+following the philosophy pioneered by [shadcn/ui](https://ui.shadcn.com):
+
+- **You own every line of code.** Components are copied into your project, not
+  installed as a dependency you can't modify.
+- **Tailwind-first styling.** Built on [NativeWind](https://www.nativewind.dev)
+  so you style with utility classes, just like on the web.
+- **Composable & atomic.** Small building blocks that compose into complex UI
+  without hidden magic.
+
+## Why copy-paste?
+
+Traditional component libraries ship as npm packages. That works until you need
+to change a border radius, swap an icon, or adjust an animation — then you're
+fighting the library instead of building your app.
+
+With Citadel UI you get full source code in your project. Customize anything
+without workarounds, monkey-patches, or waiting for upstream PRs.
+
+## How it works
+
+1. **Initialize** your project with the CLI to set up paths and configuration.
+2. **Add** components you need — the CLI copies source files and installs peer
+   dependencies.
+3. **Customize** freely. The code is yours.
+
+```bash
+npx @citadel/cli init
+npx @citadel/cli add button card
+```
+
+## What's included
+
+| Component | Description |
+|-----------|-------------|
+| **Button** | Pressable element with `default`, `destructive`, `outline`, `secondary`, `ghost`, and `link` variants. |
+| **Text** | Typography primitive with semantic variants and size options. |
+| **Card** | Container with Header, Title, Description, Content, and Footer sub-components. |
+
+More components will be added over time.
+
+## Next steps
+
+- [Getting Started](/docs/getting-started) — set up Citadel UI in a new or
+  existing Expo project.
+- [Installation](/docs/installation) — detailed CLI usage and manual
+  installation guide.

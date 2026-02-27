@@ -1,0 +1,206 @@
+---
+title: Installation
+description: CLI usage, manual installation, and project configuration.
+---
+
+## CLI Installation
+
+The recommended way to use Citadel UI is through the CLI, which handles file
+copying, dependency resolution, and npm package installation.
+
+### Global install (optional)
+
+```bash
+npm install -g @citadel/cli
+```
+
+Or use it directly with `npx`:
+
+```bash
+npx @citadel/cli <command>
+```
+
+### Commands
+
+#### `init`
+
+Initialize Citadel UI in your project. Creates a `citadel.json` config file.
+
+```bash
+npx @citadel/cli init
+```
+
+**Options:**
+
+| Flag | Description |
+|------|-------------|
+| `--cwd <path>` | Set the working directory (default: `.`) |
+
+#### `add <components...>`
+
+Add one or more components to your project.
+
+```bash
+npx @citadel/cli add button card text
+```
+
+**Options:**
+
+| Flag | Description |
+|------|-------------|
+| `--cwd <path>` | Set the working directory (default: `.`) |
+| `--overwrite` | Overwrite existing files without prompting |
+
+**What happens when you run `add`:**
+
+1. The CLI reads your `citadel.json` configuration
+2. Fetches the component definition from the registry
+3. Resolves any component dependencies (e.g., Button depends on `cn` utility)
+4. Writes component files to your configured components path
+5. Writes utility files to your configured utils path
+6. Installs any required npm dependencies
+
+---
+
+## Manual Installation
+
+If you prefer not to use the CLI, you can copy components manually.
+
+### 1. Set up the `cn` utility
+
+Every component uses the `cn()` helper for conditional class merging. Create it
+first:
+
+```bash
+npm install clsx tailwind-merge
+```
+
+```ts title="lib/utils.ts"
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
+}
+```
+
+### 2. Install component dependencies
+
+Each component may require additional packages. Check the component
+documentation page for the specific dependencies.
+
+Common dependencies across components:
+
+| Package | Used by |
+|---------|---------|
+| `class-variance-authority` | Button, Text (variant management) |
+| `clsx` | All components (class merging) |
+| `tailwind-merge` | All components (Tailwind deduplication) |
+
+```bash
+npm install class-variance-authority clsx tailwind-merge
+```
+
+### 3. Copy component source
+
+Copy the component source file from the
+[Citadel UI repository](https://github.com/your-org/citadel) into your project.
+Component source files are located at:
+
+```
+packages/ui/src/components/<name>/<name>.tsx
+```
+
+Place them in your components directory (e.g., `components/ui/`).
+
+### 4. Update imports
+
+If your project uses a different import alias than `~/`, update the imports in
+the copied component files. For example, change:
+
+```ts
+import { cn } from "~/lib/utils";
+```
+
+to match your project's alias:
+
+```ts
+import { cn } from "@/lib/utils";
+```
+
+---
+
+## Tailwind Preset (optional)
+
+Citadel UI ships a Tailwind preset with design tokens for consistent theming.
+You can extend your `tailwind.config.ts` with it:
+
+```ts title="tailwind.config.ts"
+import type { Config } from "tailwindcss";
+import citadelPreset from "@citadel/ui/tailwind.preset";
+
+const config: Config = {
+  content: [
+    "./app/**/*.{ts,tsx}",
+    "./components/**/*.{ts,tsx}",
+  ],
+  presets: [require("nativewind/preset"), citadelPreset],
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+};
+
+export default config;
+```
+
+The preset includes CSS custom properties for colors, border radius, and
+other tokens that components reference. See the source at
+`packages/ui/tailwind.preset.ts` for the full token list.
+
+---
+
+## TypeScript Path Aliases
+
+Components use the `~/` import alias by default. Make sure your
+`tsconfig.json` has the matching path configured:
+
+```json title="tsconfig.json"
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "~/*": ["./*"]
+    }
+  }
+}
+```
+
+If you use a different alias (e.g., `@/`), update the `aliases` in your
+`citadel.json` and the CLI will rewrite imports accordingly when adding
+components.
+
+---
+
+## Project Structure
+
+After setting up, your project should look something like this:
+
+```
+my-app/
+├── app/
+│   ├── _layout.tsx
+│   └── index.tsx
+├── components/
+│   └── ui/
+│       ├── button.tsx      # Added by CLI
+│       ├── card.tsx         # Added by CLI
+│       └── text.tsx         # Added by CLI
+├── lib/
+│   └── utils.ts            # cn() utility
+├── citadel.json            # CLI config
+├── global.css
+├── metro.config.js
+├── tailwind.config.ts
+└── package.json
+```

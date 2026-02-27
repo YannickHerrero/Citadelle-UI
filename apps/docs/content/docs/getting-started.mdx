@@ -1,0 +1,162 @@
+---
+title: Getting Started
+description: Set up Citadel UI in a new or existing Expo project in under 5 minutes.
+---
+
+## Prerequisites
+
+Before you begin, make sure you have:
+
+- **Node.js** 18 or later
+- **pnpm**, **npm**, or **yarn**
+- An **Expo** project (SDK 50+) — or create one below
+
+### Create a new Expo project (optional)
+
+If you don't have an existing project, create one with Expo:
+
+```bash
+npx create-expo-app@latest my-app
+cd my-app
+```
+
+## 1. Install NativeWind
+
+Citadel UI components use [NativeWind](https://www.nativewind.dev) v4 for
+Tailwind CSS styling in React Native. Follow the
+[NativeWind installation guide](https://www.nativewind.dev/getting-started/installation)
+or use the quick setup below:
+
+```bash
+# Install NativeWind and its peer dependencies
+npx expo install nativewind tailwindcss react-native-reanimated
+
+# Install the Metro CSS interop plugin
+npx expo install nativewind/metro
+```
+
+Create a `tailwind.config.ts` at the project root:
+
+```ts title="tailwind.config.ts"
+import type { Config } from "tailwindcss";
+
+const config: Config = {
+  content: [
+    "./app/**/*.{ts,tsx}",
+    "./components/**/*.{ts,tsx}",
+  ],
+  presets: [require("nativewind/preset")],
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+};
+
+export default config;
+```
+
+Create `global.css`:
+
+```css title="global.css"
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+```
+
+Update your `metro.config.js`:
+
+```js title="metro.config.js"
+const { getDefaultConfig } = require("expo/metro-config");
+const { withNativeWind } = require("nativewind/metro");
+
+const config = getDefaultConfig(__dirname);
+
+module.exports = withNativeWind(config, { input: "./global.css" });
+```
+
+Import `global.css` in your root layout:
+
+```tsx title="app/_layout.tsx"
+import "../global.css";
+// ... rest of your layout
+```
+
+## 2. Initialize Citadel UI
+
+Run the CLI init command to create a `citadel.json` configuration file:
+
+```bash
+npx @citadel/cli init
+```
+
+This will prompt you for:
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| **Components path** | `./components/ui` | Where component files are written |
+| **Utils path** | `./lib/utils` | Where the `cn()` utility is placed |
+| **Tailwind CSS path** | `./global.css` | Your global CSS file |
+| **Import alias** | `~/` | The path alias used in component imports |
+
+The resulting `citadel.json` looks like this:
+
+```json title="citadel.json"
+{
+  "$schema": "https://citadel-ui.dev/schema.json",
+  "aliases": {
+    "components": "~/components/ui",
+    "utils": "~/lib/utils"
+  },
+  "tailwind": {
+    "css": "./global.css"
+  }
+}
+```
+
+## 3. Add components
+
+Now you can add any component from the registry:
+
+```bash
+npx @citadel/cli add button
+```
+
+This will:
+
+1. Copy the Button component source to your components path
+2. Copy any dependencies (e.g., the `cn` utility)
+3. Install required npm packages (e.g., `class-variance-authority`, `clsx`,
+   `tailwind-merge`)
+
+You can add multiple components at once:
+
+```bash
+npx @citadel/cli add button card text
+```
+
+## 4. Use the components
+
+Import and use them like any other local component:
+
+```tsx title="app/index.tsx"
+import { View } from "react-native";
+import { Button } from "~/components/ui/button";
+import { Text } from "~/components/ui/text";
+
+export default function HomeScreen() {
+  return (
+    <View className="flex-1 items-center justify-center gap-4 p-6">
+      <Text variant="h1">Welcome</Text>
+      <Button onPress={() => console.log("pressed!")}>
+        <Text>Get Started</Text>
+      </Button>
+    </View>
+  );
+}
+```
+
+## Next steps
+
+- [Installation](/docs/installation) — manual setup and advanced CLI options
+- [Button](/docs/components/button) — full API reference for the Button component
+- [Card](/docs/components/card) — full API reference for the Card component
