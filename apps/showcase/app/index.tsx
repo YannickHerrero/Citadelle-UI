@@ -31,6 +31,15 @@ export default function HomeScreen() {
             <Button variant="outline" label="Text" />
           </Link>
         </View>
+
+        <View className="w-full gap-3 mt-6">
+          <Text className="text-lg font-semibold text-foreground">
+            Tools
+          </Text>
+          <Link href="/storybook" asChild>
+            <Button variant="secondary" label="Open Storybook" />
+          </Link>
+        </View>
       </View>
     </ScrollView>
   );

@@ -41,6 +41,9 @@ coverage/
 # Registry build output
 packages/ui/registry/
 
+# Storybook auto-generated
+**/storybook.requires.ts
+
 # Misc
 *.log
 npm-debug.log*

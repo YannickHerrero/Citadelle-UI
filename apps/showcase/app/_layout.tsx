@@ -13,7 +13,13 @@ export default function RootLayout() {
           headerTintColor: "hsl(0, 0%, 98%)",
           headerTitleStyle: { fontWeight: "bold" },
         }}
-      />
+      >
+        <Stack.Screen name="index" options={{ title: "Citadel UI" }} />
+        <Stack.Screen
+          name="storybook"
+          options={{ headerShown: false }}
+        />
+      </Stack>
     </>
   );
 }
