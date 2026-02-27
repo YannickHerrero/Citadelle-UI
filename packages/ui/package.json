@@ -9,8 +9,9 @@
     "./tailwind-preset": "./tailwind.preset.ts"
   },
   "scripts": {
+    "build:registry": "tsx scripts/build-registry.ts",
     "typecheck": "tsc --noEmit",
-    "clean": "rm -rf dist .turbo"
+    "clean": "rm -rf dist registry .turbo"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
